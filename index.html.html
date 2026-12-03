@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUTWORK EVERYONE — Focus Dashboard</title>
+<style>
+:root{
+ --bg:#08090b;--panel:#111418;--panel2:#171b20;--text:#f3f5f7;--muted:#858e99;
+ --accent:#c7ff4a;--line:#292f36;--danger:#ff6877;--radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{width:min(1400px,100%);margin:auto;padding:26px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0 25px;border-bottom:1px solid var(--line);margin-bottom:25px}
+.brand{font-size:clamp(18px,3vw,25px);font-weight:950;letter-spacing:.13em;color:#800020;text-shadow:0 0 18px #80002033}
+.brand span{color:var(--accent)}
+.header-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:18px}
+.maincol,.sidecol{display:grid;align-content:start;gap:18px}
+.card{background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 96%,var(--accent) 4%),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.card h2{font-size:12px;letter-spacing:.17em;text-transform:uppercase;margin:0;font-weight:800}
+.eyebrow{font-size:10px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
+.timer-card{text-align:center;padding:28px 20px 24px}
+.kicker{color:var(--accent);font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.055em;margin:0 0 9px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.timer-ring{width:min(300px,75vw);aspect-ratio:1;border:1px solid #3a424a;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;position:relative;box-shadow:inset 0 0 55px #0008,0 0 55px #0007}
+.timer-ring:before{content:"";position:absolute;inset:12px;border:1px solid var(--line);border-radius:50%}
+.timer-ring:after{content:"";position:absolute;top:12px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 15px var(--accent)}
+.timer-inner{z-index:1}
+.time{font-size:clamp(40px,7vw,58px);font-weight:700;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.time-label{font-size:9px;letter-spacing:.2em;color:var(--muted);margin-top:8px}
+.timer-options{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:15px 0}
+select,input,textarea{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:10px 11px;outline:none;min-width:0}
+select:focus,input:focus,textarea:focus{border-color:var(--accent)}
+.timer-options select{min-width:180px}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:7px;padding:11px 17px;font-size:10px;font-weight:850;letter-spacing:.12em}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#10140a;border-color:var(--accent)}
+.btn.ghost-danger{color:var(--danger)}
+.btn.small{padding:7px 10px;font-size:9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:15px}
+.stat-label{font-size:9px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px}
+.stat-value{font-size:clamp(19px,3vw,27px);font-weight:750;font-variant-numeric:tabular-nums}
+.stat-note{font-size:10px;color:var(--muted);margin-top:5px}
+.goal-row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.progress{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:14px 0 8px}
+.progress>div{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.muted{color:var(--muted);font-size:11px}
+.todo-form{display:flex;gap:8px}
+.todo-form input{flex:1}
+.todo-list{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:8px}
+.todo-item{display:flex;align-items:center;gap:9px;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;font-size:12px}
+.todo-item span{flex:1;overflow-wrap:anywhere}
+.todo-item.done span{text-decoration:line-through;color:var(--muted)}
+.todo-item input{accent-color:var(--accent)}
+.quote{font-size:18px;line-height:1.45;font-weight:650;letter-spacing:-.02em;margin:5px 0 12px}
+.quote-author{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.quote-edit{display:grid;gap:8px;margin-top:14px}
+.quote-edit textarea{min-height:65px;resize:vertical}
+.chart-wrap{height:220px;position:relative}
+canvas{width:100%;height:100%;display:block}
+.subject-list{display:grid;gap:12px}
+.subject-row{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:11px}
+.subject-row strong{font-variant-numeric:tabular-nums}
+.subject-track{grid-column:1/-1;height:6px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.subject-track div{height:100%;background:var(--accent);border-radius:99px}
+.add-subject{display:flex;gap:8px;margin-top:14px}
+.add-subject input{flex:1}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.color-control{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;font-size:11px;color:var(--muted)}
+input[type=color]{width:43px;height:34px;padding:3px;border-radius:6px;cursor:pointer}
+.pomo-modes{display:flex;gap:6px;flex-wrap:wrap}
+.pomo-modes button{flex:1}
+.pomo-info{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.footer{text-align:center;color:var(--muted);font-size:9px;letter-spacing:.18em;text-transform:uppercase;padding:24px 0 8px}
+.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidecol{grid-template-columns:repeat(2,minmax(0,1fr))}.sidecol .wide{grid-column:1/-1}}
+@media(max-width:560px){.app{padding:16px}.sidecol{grid-template-columns:1fr}header{align-items:flex-start}.header-right{flex-direction:column;align-items:flex-end}.stats{gap:7px}.stat{padding:12px}.card{padding:16px}.settings-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">OUTWORK EVERYONE</div>
+  <div class="header-right"><span class="pill" id="todayLabel">YOUR FOCUS HQ</span><span id="liveClock">--:--</span></div>
+</header>
+
+<div class="layout">
+<section class="maincol">
+  <div class="card timer-card">
+    <div class="kicker">Discipline over distraction</div>
+    <h1>Make the hours count.</h1>
+    <div class="sub">Focus with intention. Track every minute. Outwork yesterday.</div>
+    <div class="timer-ring"><div class="timer-inner"><div class="time" id="timer">00:00:00</div><div class="time-label" id="timerLabel">STOPWATCH · HOURS : MINUTES : SECONDS</div></div></div>
+    <div class="timer-options">
+      <select id="subjectSelect" aria-label="Study subject"></select>
+      <select id="modeSelect" aria-label="Timer mode"><option value="stopwatch">Stopwatch</option><option value="pomodoro">Pomodoro</option></select>
+    </div>
+    <div class="pomo-modes hidden" id="pomoModes">
+      <button class="btn small primary" data-min="25" data-kind="Focus">25 / 5</button>
+      <button class="btn small" data-min="50" data-kind="Focus">50 / 10</button>
+      <button class="btn small" data-min="90" data-kind="Focus">90 / 15</button>
+      <button class="btn small" data-min="5" data-kind="Break">Short break</button>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="startBtn">START SESSION</button>
+      <button class="btn" id="resetBtn">RESET</button>
+      <button class="btn" id="finishBtn">SAVE SESSION</button>
+    </div>
+    <div class="pomo-info"><span class="muted" id="timerStatus">Ready when you are.</span><span class="muted" id="pomoRemaining"></span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Today studied</div><div class="stat-value" id="todayHours">0h 00m</div><div class="stat-note">Total focus time</div></div>
+    <div class="stat"><div class="stat-label">Daily goal</div><div class="stat-value" id="goalStat">0%</div><div class="stat-note" id="goalStatNote">Set your target</div></div>
+    <div class="stat"><div class="stat-label">Current streak</div><div class="stat-value" id="streakStat">0 days</div><div class="stat-note">Days with study logged</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Daily mission</h2><span class="eyebrow">Set your standard</span></div>
+    <div class="goal-row"><div><div class="stat-value" id="goalProgressText">0 / 4 hours</div><div class="muted">Your daily study target</div></div><label class="muted">Hours <input id="goalInput" type="number" min="0.5" max="24" step="0.5" value="4" style="width:75px"></label></div>
+    <div class="progress"><div id="goalBar"></div></div>
+    <div class="muted" id="goalMessage">Start your first session to build momentum.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Productivity report</h2><span class="eyebrow">Last 7 days · hours</span></div>
+    <div class="chart-wrap"><canvas id="studyChart"></canvas></div>
+  </div>
+</section>
+
+<aside class="sidecol">
+  <div class="card">
+    <div class="card-head"><h2>Daily to-do</h2><span class="eyebrow" id="todoCount">0 tasks</span></div>
+    <form class="todo-form" id="todoForm"><input id="todoInput" placeholder="Add a task..." maxlength="120" aria-label="New task"><button class="btn primary" type="submit">ADD</button></form>
+    <ul class="todo-list" id="todoList"></ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Subject breakdown</h2><span class="eyebrow">Today</span></div>
+    <div class="subject-list" id="subjectBreakdown"></div>
+    <div class="add-subject"><input id="newSubject" placeholder="New subject..." maxlength="35"><button class="btn small" id="addSubject">ADD</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Words to work by</h2><button class="btn small" id="newQuote">NEW QUOTE</button></div>
+    <div class="quote" id="quoteText">“You do not rise to the level of your goals. You fall to the level of your systems.”</div>
+    <div class="quote-author" id="quoteAuthor">— James Clear</div>
+    <div class="quote-edit">
+      <textarea id="customQuote" placeholder="Write your own motivational quote..."></textarea>
+      <input id="customAuthor" placeholder="Author / your name (optional)">
+      <button class="btn small" id="saveQuote">SAVE MY QUOTE</button>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="card-head"><h2>Make it yours</h2><span class="eyebrow">Full color control</span></div>
+    <div class="settings-grid">
+      <label class="color-control">Background <input type="color" data-color="bg" value="#08090b"></label>
+      <label class="color-control">Panels <input type="color" data-color="panel" value="#111418"></label>
+      <label class="color-control">Accent <input type="color" data-color="accent" value="#c7ff4a"></label>
+      <label class="color-control">Text <input type="color" data-color="text" value="#f3f5f7"></label>
+      <label class="color-control">Muted text <input type="color" data-color="muted" value="#858e99"></label>
+      <label class="color-control">Borders <input type="color" data-color="line" value="#292f36"></label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn small" id="presetDark">DARK LIME</button><button class="btn small" id="presetPurple">MIDNIGHT PURPLE</button><button class="btn small" id="presetBlue">ELECTRIC BLUE</button><button class="btn small" id="resetColors">RESET COLORS</button></div>
+    <div class="muted" style="margin-top:10px">Use the color pickers to choose any color, or enter a custom shade in your browser’s color picker.</div>
+  </div>
+</aside>
+</div>
+<div class="footer">Consistency is the advantage · Outwork everyone</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const dayKey = d => {const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const today = () => dayKey(new Date());
+const dateOffset = n => {const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return dayKey(d)};
+const defaultState = {logs:{},goal:4,todos:[],subjects:['Mathematics','Physics','CSE','English'],quote:null,colors:{},quoteIndex:0};
+let state; try{state={...defaultState,...JSON.parse(localStorage.getItem('oweDashboard')||'{}')}}catch{state={...defaultState}}
+state.logs ||= {};state.todos ||= [];state.subjects ||= [...defaultState.subjects];state.colors ||= {};
+let running=false, startedAt=null, elapsed=0, activeSubject=state.subjects[0]||'General', mode='stopwatch', pomoDuration=25*60*1000, pomoKind='Focus', pomoEnd=null, tick=null;
+const quotes=[['“The secret of getting ahead is getting started.”','Mark Twain'],['“Great things are done by a series of small things brought together.”','Vincent van Gogh'],['“It always seems impossible until it’s done.”','Nelson Mandela'],['“You don’t have to be extreme, just consistent.”','Unknown'],['“Action is the foundational key to all success.”','Pablo Picasso']];
+function persist(){localStorage.setItem('oweDashboard',JSON.stringify(state))}
+function logFor(day=today()){return state.logs[day]||(state.logs[day]={total:0,subjects:{}})}
+function todayTotal(){return logFor().total||0}
+function fmt(ms){let s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return [h,m,sec].map(v=>String(v).padStart(2,'0')).join(':')}
+function short(ms){let m=Math.floor(ms/60000);return `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`}
+function currentElapsed(){return elapsed+(running?(mode==='pomodoro'?Math.max(0,Date.now()-startedAt):Date.now()-startedAt):0)}
+function renderSubjects(){let sel=$('subjectSelect'),old=sel.value;sel.innerHTML='';state.subjects.forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;sel.append(o)});if(!state.subjects.length){let o=document.createElement('option');o.value='General';o.textContent='General';sel.append(o)}sel.value=state.subjects.includes(old)?old:(state.subjects[0]||'General');activeSubject=sel.value}
+function streak(){let n=0,d=new Date();d.setHours(12,0,0,0);if((state.logs[today()]?.total||0)===0)d.setDate(d.getDate()-1);for(let i=0;i<370;i++){let k=dayKey(d);if((state.logs[k]?.total||0)>0){n++;d.setDate(d.getDate()-1)}else break}return n}
+function renderStats(){let t=todayTotal(),goal=(Number(state.goal)||4)*3600000,pct=goal?Math.min(100,t/goal*100):0;$('todayHours').textContent=short(t);$('goalStat').textContent=Math.floor(pct)+'%';$('goalStatNote').textContent=short(t)+' / '+(Number(state.goal)||4)+'h';$('streakStat').textContent=streak()+' days';$('goalInput').value=state.goal;$('goalProgressText').textContent=`${(t/3600000).toFixed(1)} / ${state.goal} hours`;$('goalBar').style.width=pct+'%';$('goalMessage').textContent=pct>=100?'Daily goal achieved. Excellent work.':`${Math.max(0,goal-t)/3600000<.05?'Almost there — finish strong.':(Math.max(0,goal-t)/3600000).toFixed(1)+' hours left to hit your goal.'}`}
+function renderTodos(){let ul=$('todoList');ul.innerHTML='';state.todos.forEach((task,i)=>{let li=document.createElement('li');li.className='todo-item'+(task.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=task.done;cb.addEventListener('change',()=>{task.done=cb.checked;persist();renderTodos()});let span=document.createElement('span');span.textContent=task.text;let del=document.createElement('button');del.className='btn small ghost-danger';del.textContent='×';del.setAttribute('aria-label','Delete task');del.onclick=()=>{state.todos.splice(i,1);persist();renderTodos()};li.append(cb,span,del);ul.append(li)});$('todoCount').textContent=`${state.todos.filter(x=>!x.done).length} left`}
+function renderBreakdown(){let box=$('subjectBreakdown'),data=logFor().subjects||{},entries=state.subjects.map(s=>[s,data[s]||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);box.innerHTML='';if(!entries.length){box.innerHTML='<div class="muted">Your subject hours will appear here after you save a session.</div>';return}let max=Math.max(...entries.map(x=>x[1]));entries.forEach(([s,ms])=>{let row=document.createElement('div');row.className='subject-row';let name=document.createElement('span');name.textContent=s;let val=document.createElement('strong');val.textContent=short(ms);let track=document.createElement('div');track.className='subject-track';let bar=document.createElement('div');bar.style.width=(ms/max*100)+'%';track.append(bar);row.append(name,val,track);box.append(row)})}
+function drawChart(){let c=$('studyChart'),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(1,r.width*dpr);c.height=Math.max(1,r.height*dpr);let ctx=c.getContext('2d');ctx.scale(dpr,dpr);let w=r.width,h=r.height,p={l:32,r:10,t:14,b:28},cw=w-p.l-p.r,ch=h-p.t-p.b;let vals=Array.from({length:7},(_,i)=>{let k=dateOffset(i-6);return (state.logs[k]?.total||0)/3600000});let max=Math.max(2,Math.ceil(Math.max(...vals)/2)*2);ctx.font='10px system-ui';ctx.lineWidth=1;ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--line');ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--muted');for(let j=0;j<=4;j++){let y=p.t+ch*j/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText((max*(1-j/4)).toFixed(0),2,y+3)}let accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();vals.forEach((v,i)=>{let slot=cw/7,bw=Math.min(25,slot*.52),x=p.l+i*slot+(slot-bw)/2,bh=v/max*ch,y=p.t+ch-bh;ctx.fillStyle=accent;ctx.globalAlpha=.85;ctx.beginPath();ctx.roundRect(x,y,bw,Math.max(2,bh),4);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--muted');let dt=new Date(dateOffset(i-6)+'T12:00:00');ctx.textAlign='center';ctx.fillText(dt.toLocaleDateString(undefined,{weekday:'short'}),x+bw/2,h-8);if(v>0){ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text');ctx.fillText(v.toFixed(1),x+bw/2,Math.max(10,y-5))}});ctx.textAlign='left'}
+function renderTimer(){let e=currentElapsed();if(mode==='pomodoro'){let left=Math.max(0,pomoDuration-e);$('timer').textContent=fmt(left);$('timerLabel').textContent=`${pomoKind.toUpperCase()} · COUNTDOWN`;$('pomoRemaining').textContent=running?'Timer active':''}else{$('timer').textContent=fmt(e);$('timerLabel').textContent='STOPWATCH · HOURS : MINUTES : SECONDS';$('pomoRemaining').textContent=''}$('startBtn').textContent=running?'PAUSE':'START SESSION';$('timerStatus').textContent=running?(mode==='pomodoro'?pomoKind+' in progress':'Focus session in progress'):'Ready when you are.'}
+function render(){renderTimer();renderStats();renderTodos();renderBreakdown();drawChart()}
+function saveSession(){let ms=currentElapsed();if(ms<1000){elapsed=0;running=false;startedAt=null;render();return}let log=logFor();log.total=(log.total||0)+ms;log.subjects[activeSubject]=(log.subjects[activeSubject]||0)+ms;elapsed=0;running=false;startedAt=null;persist();render();$('timerStatus').textContent=`Saved ${short(ms)} to ${activeSubject}.`}
+function startPause(){if(running){if(mode==='pomodoro'&&currentElapsed()>=pomoDuration){saveSession();return}if(mode==='stopwatch')elapsed=currentElapsed();else elapsed=currentElapsed();running=false;startedAt=null;renderTimer();return}if(mode==='pomodoro'&&elapsed>=pomoDuration)elapsed=0;startedAt=Date.now();running=true;renderTimer()}
+$('startBtn').onclick=startPause;
+$('finishBtn').onclick=saveSession;
+$('resetBtn').onclick=()=>{running=false;startedAt=null;elapsed=0;renderTimer();$('timerStatus').textContent='Session reset. Unsaved time discarded.'};
+$('subjectSelect').onchange=e=>activeSubject=e.target.value;
+$('modeSelect').onchange=e=>{running=false;startedAt=null;elapsed=0;mode=e.target.value;$('pomoModes').classList.toggle('hidden',mode!=='pomodoro');renderTimer()};
+document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{running=false;startedAt=null;elapsed=0;pomoDuration=Number(b.dataset.min)*60000;pomoKind=b.dataset.kind;document.querySelectorAll('[data-min]').forEach(x=>x.classList.toggle('primary',x===b));renderTimer();$('timerStatus').textContent=`${pomoKind}: ${b.dataset.min} minutes selected.`});
+$('todoForm').onsubmit=e=>{e.preventDefault();let v=$('todoInput').value.trim();if(!v)return;state.todos.push({text:v,done:false});$('todoInput').value='';persist();renderTodos()};
+$('goalInput').onchange=e=>{state.goal=Math.min(24,Math.max(.5,Number(e.target.value)||4));persist();renderStats()};
+$('addSubject').onclick=()=>{let v=$('newSubject').value.trim();if(!v||state.subjects.some(s=>s.toLowerCase()===v.toLowerCase()))return;state.subjects.push(v);$('newSubject').value='';persist();renderSubjects();renderBreakdown()};
+function showQuote(){if(state.quote){$('quoteText').textContent='“'+state.quote.text+'”';$('quoteAuthor').textContent=state.quote.author?'— '+state.quote.author:'YOUR WORDS'}else{let q=quotes[state.quoteIndex%quotes.length];$('quoteText').textContent=q[0];$('quoteAuthor').textContent='— '+q[1]}}
+$('newQuote').onclick=()=>{state.quote=null;state.quoteIndex=(state.quoteIndex+1)%quotes.length;persist();showQuote();$('customQuote').value='';$('customAuthor').value=''};
+$('saveQuote').onclick=()=>{let q=$('customQuote').value.trim();if(!q)return;state.quote={text:q,author:$('customAuthor').value.trim()};persist();showQuote()};
+const defaults={bg:'#08090b',panel:'#111418',accent:'#c7ff4a',text:'#f3f5f7',muted:'#858e99',line:'#292f36'};
+function setColors(obj){Object.entries(obj).forEach(([k,v])=>{state.colors[k]=v;document.documentElement.style.setProperty('--'+k,v);let inp=document.querySelector(`[data-color="${k}"]`);if(inp)inp.value=v});persist();drawChart()}
+Object.entries(state.colors).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
+document.querySelectorAll('[data-color]').forEach(inp=>{let k=inp.dataset.color;inp.value=state.colors[k]||defaults[k];inp.oninput=()=>{state.colors[k]=inp.value;document.documentElement.style.setProperty('--'+k,inp.value);persist();drawChart()}});
+$('presetDark').onclick=()=>setColors(defaults);
+$('presetPurple').onclick=()=>setColors({bg:'#090710',panel:'#171226',accent:'#b69cff',text:'#f4efff',muted:'#a49ab8',line:'#39304f'});
+$('presetBlue').onclick=()=>setColors({bg:'#071016',panel:'#101e29',accent:'#42d9ff',text:'#effaff',muted:'#91aab8',line:'#29404d'});
+$('resetColors').onclick=()=>setColors(defaults);
+function clock(){ $('liveClock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('todayLabel').textContent=new Date().toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});}
+renderSubjects();showQuote();clock();render();setInterval(()=>{clock();if(running&&mode==='pomodoro'&&currentElapsed()>=pomoDuration){let completed=pomoKind;saveSession();$('timerStatus').textContent=completed+' complete — session saved.'}else if(running){renderTimer()}},500);window.addEventListener('resize',drawChart);
+</script>
+</body>
+</html>
